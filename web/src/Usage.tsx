@@ -17,7 +17,7 @@ export function Usage({ quotas, now }: { quotas: Quota[]; now: number }) {
       </article>
       <article className="meter">
         <div className="meter-head">
-          <h2><svg className="provider-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3l17 10-8 1.5L9 22z"/></svg>Cursor</h2>
+          <h2><svg className="provider-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3l17 10-8 1.5L9 22z"/></svg>Grok Build</h2>
           <a className="text" href="https://cursor.com/dashboard?tab=usage" target="_blank" rel="noreferrer">Plan usage ↗</a>
         </div>
         {activity ? <>
@@ -28,7 +28,7 @@ export function Usage({ quotas, now }: { quotas: Quota[]; now: number }) {
             )}
           </div>
           <div className="meta">{cursor?.source}{cursor?.observedAt && " · Checked " + formatWhen(cursor.observedAt)}</div>
-        </> : <p className="muted">{cursor ? "No readable Cursor history on this device. Open Plan usage to check your account." : "Reading local Cursor activity…"}</p>}
+        </> : <p className="muted">{cursor ? "No readable Grok Build history on this device. Open Plan usage to check your account." : "Reading local Grok Build activity…"}</p>}
       </article>
     </section>
   );

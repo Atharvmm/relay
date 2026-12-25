@@ -3,6 +3,10 @@ import type { Job, JobStatus } from "./api";
 export type StatusFilter = "attention" | "waiting" | "running" | "open" | "all";
 export type ProviderFilter = "all" | "codex" | "claude" | "cursor" | "mock";
 
+export function providerName(provider: string) {
+  return provider === "cursor" ? "Grok Build" : provider;
+}
+
 export function formatDuration(total: number) {
   const h = Math.floor(total / 3600);
   const m = Math.floor((total % 3600) / 60);
@@ -105,10 +109,10 @@ export function matchesStatusFilter(job: Job, filter: StatusFilter) {
 
 export function statusSentence(job: Job, now: number) {
   if (job.watchOnly) {
-    return "This Cursor editor chat can be watched here. Relay cannot resume it.";
+    return "This Grok Build editor chat can be watched here. Relay cannot resume it.";
   }
   if (job.activity === "active" && job.status !== "running") {
-    return `This chat is open in ${job.provider}. Relay will not start a second writer.`;
+    return `This chat is open in ${providerName(job.provider)}. Relay will not start a second writer.`;
   }
   switch (job.status) {
     case "running":

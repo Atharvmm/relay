@@ -141,7 +141,7 @@ func providerName(provider string) string {
 	case "claude":
 		return "Claude"
 	case "cursor":
-		return "Cursor"
+		return "Grok Build"
 	default:
 		return provider
 	}

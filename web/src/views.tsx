@@ -2,6 +2,7 @@ import { Usage } from "./Usage";
 import { useEffect, useMemo, useState, type RefObject } from "react";
 import { api, type DoctorCheck, type Job, type LogLine, type Quota, type Reminder, type Settings } from "./api";
 import {
+  providerName,
   displayStatus,
   formatDuration,
   formatWhen,
@@ -134,7 +135,7 @@ export function OverviewView({
           <ul className="plain-list">
             {scheduled.map((reminder) => (
               <li key={reminder.id}>
-                Relay will notify you at {formatWhen(reminder.notifyAt)} for {reminder.provider}, about 5 minutes before
+                Relay will notify you at {formatWhen(reminder.notifyAt)} for {providerName(reminder.provider)}, about 5 minutes before
                 usage resets at {formatWhen(reminder.resetsAt)}. This reminder is scheduled with the system, so it can
                 still arrive if Relay is closed.
                 {reminder.phoneScheduled
@@ -155,7 +156,7 @@ export function OverviewView({
             {checks.map((check) => (
               <div className="check" key={check.provider}>
                 <div>
-                  <strong>{check.provider}</strong>
+                  <strong>{providerName(check.provider)}</strong>
                   <div className="muted">{check.detail}</div>
                 </div>
                 <span className={`pill ${check.ready ? "completed" : "failed"}`}>{check.ready ? "ready" : "not ready"}</span>
@@ -254,7 +255,7 @@ export function SessionsView({
             <option value="all">all</option>
             <option value="codex">codex</option>
             <option value="claude">claude</option>
-            <option value="cursor">cursor</option>
+            <option value="cursor">Grok Build</option>
             <option value="mock">mock</option>
           </select>
         </label>
@@ -355,7 +356,7 @@ export function NewJobView({
             <option value="mock">mock</option>
             <option value="codex">codex</option>
             <option value="claude">claude</option>
-            <option value="cursor">cursor</option>
+            <option value="cursor">Grok Build</option>
           </select>
         </label>
         <label>
@@ -496,9 +497,9 @@ export function JobDetail({ job, onBack, onChanged }: { job: Job; onBack: () => 
           <div className="row"><span className="meta">Resume window</span><span>{formatWhen(job.resumeAt)}</span></div>
         )}
         {job.activity === "active" && (
-          <p className="muted">This chat is open in {job.provider}. Relay will not start a second writer.</p>
+          <p className="muted">This chat is open in {providerName(job.provider)}. Relay will not start a second writer.</p>
         )}
-        {job.watchOnly && <p className="muted">This Cursor editor chat cannot be resumed. Relay can watch it here.</p>}
+        {job.watchOnly && <p className="muted">This Grok Build editor chat cannot be resumed. Relay can watch it here.</p>}
         <label className="toggle">
           <input
             type="checkbox"
@@ -597,7 +598,7 @@ export function SettingsView({
             <option value="mock">mock</option>
             <option value="codex">codex</option>
             <option value="claude">claude</option>
-            <option value="cursor">cursor</option>
+            <option value="cursor">Grok Build</option>
           </select>
         </label>
         <label>
@@ -724,7 +725,7 @@ export function SettingsView({
           {checks.map((check) => (
             <div className="check" key={check.provider}>
               <div>
-                <strong>{check.provider}</strong>
+                <strong>{providerName(check.provider)}</strong>
                 <div className="muted">{check.detail}</div>
               </div>
               <span className={`pill ${check.ready ? "completed" : "failed"}`}>{check.ready ? "ready" : "not ready"}</span>
@@ -751,7 +752,7 @@ function SessionRow({ job, now, onOpen }: { job: Job; now: number; onOpen: (id: 
       <span className={`pill ${job.activity === "active" && job.status !== "running" ? "open" : job.status}`}>
         {displayStatus(job)}
       </span>
-      <span className="provider">{job.provider}</span>
+      <span className="provider">{providerName(job.provider)}</span>
       <span className="session-main">
         <span className="session-title">{jobTitle(job)}</span>
         <span className="meta">{job.cwd}</span>
@@ -767,9 +768,9 @@ function SessionRow({ job, now, onOpen }: { job: Job; now: number; onOpen: (id: 
         )}
         <span className="meta">Auto-resume {job.autoResume ? "on" : "off"}</span>
         {job.activity === "active" && job.status !== "running" && (
-          <span className="meta">Open in {job.provider}. Relay will not start a second writer.</span>
+          <span className="meta">Open in {providerName(job.provider)}. Relay will not start a second writer.</span>
         )}
-        {job.watchOnly && <span className="meta">Watch-only Cursor editor chat. Resume is unavailable.</span>}
+        {job.watchOnly && <span className="meta">Watch-only Grok Build editor chat. Resume is unavailable.</span>}
       </span>
     </button>
   );

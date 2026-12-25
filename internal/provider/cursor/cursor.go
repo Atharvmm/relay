@@ -21,7 +21,7 @@ func (p *Provider) Doctor(ctx context.Context) provider.DoctorCheck {
 	bin := discover.Cursor()
 	check := provider.DoctorCheck{Provider: "cursor", Binary: bin}
 	if bin == "" {
-		check.Detail = "Cursor CLI was not found. Relay looks for cursor-agent or agent on PATH, in ~/.local/bin, and Homebrew."
+		check.Detail = "Grok Build CLI was not found. Relay looks for cursor-agent or agent on PATH, in ~/.local/bin, and Homebrew."
 		return check
 	}
 	check.Installed = true
@@ -34,9 +34,9 @@ func (p *Provider) Doctor(ctx context.Context) provider.DoctorCheck {
 	}
 	check.Ready = check.Installed && check.SignedIn
 	if check.Ready {
-		check.Detail = "Cursor CLI found at " + bin + " and signed in."
+		check.Detail = "Grok Build CLI found at " + bin + " and signed in."
 	} else {
-		check.Detail = "Cursor CLI found at " + bin + " but does not appear to be signed in. Run `cursor-agent login`."
+		check.Detail = "Grok Build CLI found at " + bin + " but does not appear to be signed in. Run `cursor-agent login`."
 	}
 	return check
 }

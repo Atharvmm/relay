@@ -33,7 +33,7 @@ func CursorUsage(now time.Time) (job.Quota, bool) {
 		midnight.UnixMilli(), now.Add(-7*24*time.Hour).UnixMilli(),
 		now.Add(-30*24*time.Hour).UnixMilli(), now.UnixMilli())
 	return job.Quota{
-		Provider: "cursor", Source: "Cursor local chat index",
+		Provider: "cursor", Source: "Grok Build local chat index",
 		ObservedAt: &now, Activity: &activity,
 	}, ok
 }
@@ -60,7 +60,7 @@ func cursorPrompts(now time.Time) (job.Quota, bool) {
 	path := cursorStateDB()
 	midnight := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
 	activity := job.Activity{Unit: "user prompts"}
-	// Cursor writes the type near the start. Skip large assistant messages
+	// Grok Build writes the type near the start. Skip large assistant messages
 	// before parsing JSON, then verify the top-level type on remaining rows.
 	ok := cursorCounts(path, &activity, `
 		WITH prompts AS MATERIALIZED (
@@ -80,7 +80,7 @@ func cursorPrompts(now time.Time) (job.Quota, bool) {
 		now.Add(-7*24*time.Hour).Format(time.RFC3339Nano), now.Format(time.RFC3339Nano),
 		now.Add(-30*24*time.Hour).Format(time.RFC3339Nano), now.Format(time.RFC3339Nano))
 	return job.Quota{
-		Provider: "cursor", Source: "Cursor local messages",
+		Provider: "cursor", Source: "Grok Build local messages",
 		ObservedAt: &now, Activity: &activity,
 	}, ok
 }

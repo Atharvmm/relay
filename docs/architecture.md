@@ -14,7 +14,7 @@ CLI / dashboard
       +-- mock
       +-- codex CLI
       +-- claude CLI
-      +-- cursor CLI
+      +-- Grok Build CLI
 ```
 
 ## Job lifecycle
@@ -23,7 +23,7 @@ CLI / dashboard
 
 Existing provider chats can also be loaded as `imported`. Those jobs stay idle until a person continues them, then they follow the same queue and resume path.
 
-On daemon start, jobs that were `running` are re-queued. If a provider session id was saved, the next attempt resumes that session with a continue prompt. Relay also reads Codex, Claude Code, and Cursor session stores and imports chats that are not already stored. Imported sessions stay idle unless auto-resume is enabled for that session. A chat that is already open in the provider is shown as active and is not started a second time.
+On daemon start, jobs that were `running` are re-queued. If a provider session id was saved, the next attempt resumes that session with a continue prompt. Relay also reads Codex, Claude Code, and Grok Build session stores and imports chats that are not already stored. Imported sessions stay idle unless auto-resume is enabled for that session. A chat that is already open in the provider is shown as active and is not started a second time.
 
 Quota reset times come from provider session logs and from jobs that already paused. Codex quota includes the 5-hour window and, when present, the weekly window. If a later Codex event omits the 5-hour window, Relay keeps the last known 5-hour reading and still records the weekly window.
 
@@ -33,7 +33,7 @@ When a usage limit is hit and a reset time is known, Relay stores a reminder for
 
 The daemon imports sessions on startup and every five seconds. Reading the job list does not trigger another import or schedule notifications. Codex reads the last 256 KiB of up to 24 recently modified rollouts, orders quota events by timestamp, and merges windows independently. Large tool output can push a reading beyond this scan. Expired windows keep the last reset timestamp without carrying forward a stale percentage. Auto-resume rechecks for an active account limit when a Codex pause becomes due.
 
-Cursor uses read-only SQLite queries against local message metadata, falling back to the conversation index. A separate endpoint keeps those scans off the job refresh path. It caches aggregate counts for two minutes or until the local date changes. No provider credentials are required. Local prompt counts cannot establish the remaining plan allowance.
+Grok Build uses read-only SQLite queries against local message metadata, falling back to the conversation index. A separate endpoint keeps those scans off the job refresh path. It caches aggregate counts for two minutes or until the local date changes. No provider credentials are required. Local prompt counts cannot establish the remaining plan allowance.
 
 ## Quota policy
 

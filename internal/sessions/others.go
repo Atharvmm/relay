@@ -125,7 +125,7 @@ func cursorCLI() []Session {
 		title, _ := row["title"].(string)
 		cwd, _ := row["cwd"].(string)
 		if title == "" {
-			title = "Cursor CLI chat"
+			title = "Grok Build CLI chat"
 		}
 		info, _ := os.Stat(meta)
 		updated := time.Now().UTC()

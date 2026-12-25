@@ -31,6 +31,6 @@ Light workshop UI. Warm paper background, charcoal text, one green accent. No gr
 - Empty sessions: mock demo path.
 - No search matches: clear filters.
 - Chat open in the provider: resume disabled, explanation visible.
-- Watch-only Cursor chat: resume unavailable.
+- Watch-only Grok Build chat: resume unavailable.
 - Quota exhausted: meter and reset time.
 - Reminder scheduled: notify time, including phone if ntfy is queued.

@@ -1,6 +1,6 @@
 # Relay dashboard PRD
 
-Relay helps a developer keep Codex, Claude Code, and Cursor work moving after a usage limit. The dashboard is the place to see what needs attention, what is waiting on a reset, and what can be left alone.
+Relay helps a developer keep Codex, Claude Code, and Grok Build work moving after a usage limit. The dashboard is the place to see what needs attention, what is waiting on a reset, and what can be left alone.
 
 ## Users and outcome
 
@@ -15,7 +15,7 @@ A developer running local coding agents wants to know, without opening every cha
 
 1. Imported chats stay idle until a person continues them or turns auto-resume on.
 2. Relay never starts a second writer for a chat that is already open in the provider.
-3. Cursor editor chats stay watch-only.
+3. Grok Build editor chats stay watch-only.
 4. Mock remains the safe way to try pause and resume without spending quota.
 5. Notifications stay scheduled with the system and, when enabled, with ntfy.
 6. The dashboard stays local to `127.0.0.1`.
